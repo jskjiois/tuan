@@ -1,0 +1,31 @@
+# Воробьев
+name: stopobman
+services:
+  client:
+    build: {context: ., target: client}
+    ports: ["127.0.0.1::80"]
+    depends_on: [server]
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1/api/health
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  server:
+    build: {context: ., target: server}
+    volumes: [history:/data]
+    depends_on: [ollama]
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [models:/root/.ollama]
+  model-init:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    depends_on: [ollama]
+    entrypoint: ["/bin/sh", "-c"]
+    command: ['until ollama list >/dev/null 2>&1; do sleep 2; done; ollama show qwen3:4b-instruct-2507-q4_K_M >/dev/null 2>&1 || ollama pull qwen3:4b-instruct-2507-q4_K_M']
+volumes:
+  history:
+  models:
+networks:
+  default: {driver: bridge}

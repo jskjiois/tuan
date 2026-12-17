@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<!-- Токачев -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<title>tuan — проверка сообщений</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root{--ink:#1c293b;--muted:#687486;--line:#e4e8ee;--orange:#d94d28;--soft:#fff1e9}
+  *{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:var(--ink);font:15px/1.55 'Segoe UI',Arial,sans-serif}button,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e68a5c;outline-offset:4px}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}[hidden]{display:none!important}
+  aside{position:fixed;inset:0 auto 0 0;width:238px;background:#fff;border-right:1px solid var(--line);padding:31px 22px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:750;font-size:22px;letter-spacing:-.7px}.brand small{display:block;font-weight:400;font-size:11px;letter-spacing:.1px;color:var(--muted)}nav{margin-top:48px;display:grid;gap:8px}nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--muted);padding:12px;border-radius:9px;font-weight:600;font-size:13px}nav a:first-child{color:#b74323;background:var(--soft)}nav a:hover{background:#f5f6f8}.side-note{margin-top:auto;padding:17px 12px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.side-note strong{display:block;color:var(--ink);margin:8px 0 3px;font-size:13px}.side-note svg{color:#237258}
+  .workspace{margin-left:238px}header{height:83px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 44px;background:#ffffffb8;font-size:13px;color:var(--muted)}.connection{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;padding:7px 12px;background:white;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#a0a6af}.connection.online .dot{background:#298265}.connection.offline .dot{background:#d94d28}main{max-width:1290px;margin:auto;padding:40px 44px 24px}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:10px;font-weight:750;color:var(--orange);margin:0 0 12px}h1{font-size:clamp(30px,3.1vw,42px);font-weight:700;line-height:1.17;letter-spacing:-1.3px;margin:0 0 13px}.intro{max-width:650px;color:var(--muted);font-size:15px;margin:0 0 28px}.layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:22px;align-items:stretch}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:0 3px 5px #16263702}.card-heading{display:flex;align-items:center;gap:10px;margin-bottom:21px}.step{border:1px solid var(--line);border-radius:7px;padding:3px 7px;font-size:11px;color:var(--muted)}h2{font-size:16px;margin:0;font-weight:650;letter-spacing:-.2px}.label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}label{font-size:12px;font-weight:600}.count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}textarea{width:100%;min-height:207px;resize:vertical;display:block;background:#fcfcfd;color:var(--ink);border:1px solid #dbe1e8;border-radius:10px;padding:15px;font-size:14px;line-height:1.65;outline:none}textarea:focus{border-color:#d97451;box-shadow:0 0 0 3px #fce9df}textarea::placeholder{color:#939ca9}.examples{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:13px 0 20px}.examples span{font-size:11px;color:var(--muted);margin-right:2px}.example{background:#f4f6f8;color:#5d6879;border:1px solid #e8ecf1;border-radius:6px;padding:4px 8px;font-size:11px}.example:hover{border-color:#df9e83;background:#fff4ed}.primary{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:9px;background:var(--orange);color:white;font-size:14px;font-weight:600;padding:13px;box-shadow:0 3px 6px #d94d281a}.primary:hover{background:#bd3e1d}.primary svg{width:18px;height:18px}.privacy{display:flex;gap:7px;justify-content:center;align-items:center;color:var(--muted);font-size:11px;margin:13px 0 0}.privacy svg{width:13px;height:13px}.result-card{display:flex;flex-direction:column;min-height:420px}.result-card .card-heading{justify-content:space-between}.heading-left{display:flex;align-items:center;gap:10px}.tag{color:var(--muted);background:#f4f6f8;border:1px solid var(--line);border-radius:5px;padding:3px 7px;font-size:10px}.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 10px 34px}.empty-icon{width:76px;height:76px;border:1px solid #e8ecf0;border-radius:23px;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#f2f5f8);margin-bottom:21px;color:#91a0b2}.empty-icon svg{width:32px;height:32px}.empty h3{font-size:15px;font-weight:600;margin:0 0 8px}.empty p{font-size:13px;max-width:260px;color:var(--muted);margin:0}.busy .empty-icon{animation:pulse 1.5s infinite}#answer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;padding:0 0 10px}#status{font-size:12px;margin:10px 0 0;color:#9e4528}#status:empty{display:none}.result-foot{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:23px 0 30px}.principle{display:flex;gap:11px;padding:2px 4px}.principle svg{color:#8695a7;width:19px;height:19px;margin-top:3px}.principle strong{font-size:12px;font-weight:600;display:block}.principle p{margin:4px 0 0;color:var(--muted);font-size:11px}.history-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.history-title{display:flex;align-items:center;gap:9px}.badge{font-size:11px;background:#edf0f4;border-radius:5px;min-width:23px;text-align:center;padding:2px 5px;color:var(--muted)}.text-button{border:0;background:none;color:var(--muted);font-size:12px;padding:5px;display:flex;gap:6px;align-items:center}.text-button svg{width:14px;height:14px}.text-button:hover{color:var(--orange)}.history-empty{border:1px dashed #dce2e9;border-radius:10px;padding:25px;text-align:center;color:var(--muted);font-size:13px}.history-empty span{display:block;font-size:11px;margin-top:4px;color:#8d97a5}details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-size:13px;overflow-wrap:anywhere}details p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#536174}details .source{padding:12px;background:#f6f7f9;border-radius:8px}footer{display:flex;justify-content:space-between;gap:20px;margin-top:25px;font-size:11px;color:#8691a0}@keyframes pulse{50%{opacity:.4;transform:scale(.95)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  @media(max-width:1120px){aside{width:195px;padding:27px 16px}.workspace{margin-left:195px}main{padding:30px 25px}header{padding:0 25px}.card{padding:20px}.layout{gap:16px}.brand{font-size:19px}.principles{gap:12px}}@media(max-width:850px){aside{position:static;width:auto;padding:18px 22px;border-right:0;border-bottom:1px solid var(--line)}.brand small{display:none}nav,.side-note{display:none}.workspace{margin-left:0}header{height:54px;padding:0 22px}main{padding:27px 20px}.layout{grid-template-columns:1fr}.result-card{min-height:320px}.empty{padding:25px 10px}.principles{gap:16px}.intro{font-size:14px}h1{max-width:550px}}@media(max-width:480px){.principles{grid-template-columns:1fr;gap:15px}.principle p{font-size:12px}.card{padding:19px}footer{flex-direction:column;gap:5px}.connection{font-size:10px;padding:5px 8px}header{font-size:11px}h1{font-size:32px}.example{padding:5px 6px}}
+
+.brand img{width:44px;height:44px;object-fit:cover;object-position:center;border-radius:12px;flex-shrink:0}
+  .sender-choice{margin:16px 0 0;padding:0;border:0;min-inline-size:0}
+  .sender-choice legend{margin-bottom:8px;font-size:13px;font-weight:600}
+  .sender-options{display:flex;flex-wrap:wrap;gap:8px}
+  .sender-options label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+  .sender-options label:has(input:checked){background:var(--soft);border-color:#df9c88;color:#8e321c}
+  .sender-options input{margin:0;accent-color:var(--orange)}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><defs>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="message" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+</defs></svg>
+<aside>
+  <a class="brand" href="#"><img src="logo.png" alt="Логотип tuan"><span>tuan<small>Цифровая безопасность</small></span></a>
+  <nav aria-label="Основная навигация"><a href="#check"><svg aria-hidden="true"><use href="#message"/></svg>Проверка сообщения</a><a href="#history-section"><svg aria-hidden="true"><use href="#clock"/></svg>История проверок</a></nav>
+  <div class="side-note"><svg aria-hidden="true"><use href="#lock"/></svg><strong>Ваши сообщения — у вас</strong>Текст обрабатывается локальной моделью на вашем компьютере.</div>
+</aside>
+<div class="workspace">
+  <header><span>Личный помощник по безопасности</span><span class="connection" id="connection" role="status"><span class="dot"></span><span id="connection-label">Подключение…</span></span></header>
+  <main>
+    <p class="eyebrow">Остановитесь. Проверьте. Решите.</p>
+    <h1>Сообщение вызывает<br>подозрение? Разберёмся.</h1>
+    <p class="intro">Вставьте текст — помощник найдёт возможные признаки обмана,<br> объяснит их и подскажет безопасные действия.</p>
+    <div class="layout" id="check">
+      <section class="card" aria-labelledby="input-heading">
+        <div class="card-heading"><span class="step">01</span><h2 id="input-heading">Проверьте сообщение</h2></div>
+        <form id="form">
+          <div class="label-row"><label for="text">Текст сообщения</label><span class="count" id="count">0 / 3000</span></div>
+          <textarea id="text" maxlength="3000" required aria-describedby="input-help" placeholder="Вставьте сюда СМС, письмо или сообщение из мессенджера…&#10;&#10;Замените личные данные вымышленными."></textarea>
+          <fieldset class="sender-choice" id="sender-choice">
+            <legend>Кто отправил сообщение?</legend>
+            <div class="sender-options">
+              <label><input type="radio" name="sender" value="unspecified" checked> Не знаю</label>
+              <label><input type="radio" name="sender" value="known"> От знакомого</label>
+              <label><input type="radio" name="sender" value="stranger"> От незнакомого</label>
+            </div>
+          </fieldset>
+          <div class="examples"><span>Попробуйте пример:</span><button type="button" class="example" data-example="bank">От банка</button><button type="button" class="example" data-example="friend">От знакомого</button><button type="button" class="example" data-example="normal">Обычное сообщение</button><button type="button" class="example" data-example="spam">Рассылка</button></div>
+          <button class="primary" id="submit"><svg aria-hidden="true"><use href="#shield"/></svg><span id="submit-label">Проверить сообщение</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p class="privacy" id="input-help"><svg aria-hidden="true"><use href="#lock"/></svg>Обработка на вашем компьютере</p>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="card result-card" aria-labelledby="result-heading" aria-busy="false" id="result">
+        <div class="card-heading"><div class="heading-left"><span class="step">02</span><h2 id="result-heading">Результат анализа</h2></div><span class="tag" id="result-tag">Ожидает проверки</span></div>
+        <div class="empty" id="empty"><div class="empty-icon"><svg aria-hidden="true"><use href="#message"/></svg></div><h3 id="empty-title">Здесь появится разбор</h3><p id="empty-description">Добавьте сообщение и нажмите «Проверить сообщение».</p></div>
+        <div id="answer" hidden aria-live="polite"></div>
+        <div id="sources" hidden></div>
+        <div class="result-foot">ИИ может ошибаться. Ответ помогает оценить признаки, но не подтверждает подлинность отправителя.</div>
+      </section>
+    </div>
+    <div class="principles">
+      <div class="principle"><svg aria-hidden="true"><use href="#lock"/></svg><div><strong>Локальная обработка</strong><p>Текст не отправляется внешнему ИИ-сервису.</p></div></div>
+      <div class="principle"><svg aria-hidden="true"><use href="#message"/></svg><div><strong>Понятное объяснение</strong><p>Какие фразы настораживают и почему.</p></div></div>
+      <div class="principle"><svg aria-hidden="true"><use href="#shield"/></svg><div><strong>Следующий шаг</strong><p>Как проверить отправителя и защитить себя.</p></div></div>
+    </div>
+    <section class="card" id="history-section" aria-labelledby="history-heading">
+      <div class="history-top"><div class="history-title"><h2 id="history-heading">История проверок</h2><span class="badge" id="history-count">0</span></div><button class="text-button" id="clear"><svg aria-hidden="true"><use href="#trash"/></svg>Очистить</button></div>
+      <div id="history"><div class="history-empty">Загружаем историю…</div></div>
+    </section>
+    <footer><span>tuan · Помощник по цифровой безопасности</span><span>Последние 20 проверок сохраняются локально</span></footer>
+  </main>
+</div>
+<script>
+  const byId = id => document.getElementById(id);
+  const [text, status, submit, clear, result, senderChoice] =
+    ['text', 'status', 'submit', 'clear', 'result', 'sender-choice'].map(byId);
+  const exampleButtons = document.querySelectorAll('.example');
+  const senderLabels = { known: 'от знакомого', stranger: 'от незнакомого' };
+  let analyzing = false, modelReady = false;
+  const examples = {
+    bank: 'Ваш счёт заблокирован! Срочно отправьте код из СМС сотруднику в ответном сообщении, иначе деньги будут списаны.',
+    friend: 'Привет, это я. У меня новый номер. Срочно переведи 5000 рублей на эту карту, потом объясню. Не звони, я занят.',
+    normal: 'Завтра собрание группы в 10:00 в аудитории 205. Возьмите с собой тетради.',
+    spam: 'До воскресенья в нашем магазине скидки на чай и кофе. Приглашаем заглянуть!'
+  };
+  function element(tag, content = '', className = '') {
+    const node = document.createElement(tag);
+    node.textContent = content;
+    node.className = className;
+    return node;
+  }
+  async function api(url, options) {
+    if (location.protocol === 'file:') throw new Error('Откройте start.cmd: он запустит приложение и откроет правильный адрес.');
+    let response;
+    try { response = await fetch(url, options); }
+    catch { throw new Error('Нет связи с сервером. Запустите start.cmd и откройте адрес, который он покажет.'); }
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Ошибка запроса');
+    return data;
+  }
+  function updateSubmit() {
+    submit.disabled = analyzing || !modelReady;
+    byId('submit-label').textContent = analyzing ? 'Анализируем сообщение…' :
+      modelReady ? 'Проверить сообщение' : 'Ожидаем готовности Qwen…';
+  }
+  function setBusy(busy) {
+    analyzing = busy;
+    for (const control of [clear, text, senderChoice, ...exampleButtons]) control.disabled = busy;
+    result.classList.toggle('busy', busy); result.setAttribute('aria-busy', String(busy));
+    updateSubmit();
+  }
+  function showEmpty(title, description, tag) {
+    byId('sources').hidden = true;
+    byId('empty').hidden = false;
+    byId('answer').hidden = true;
+    byId('empty-title').textContent = title;
+    byId('empty-description').textContent = description;
+    byId('result-tag').textContent = tag;
+  }
+  function renderSources(items, box) {
+    box.replaceChildren();
+    box.hidden = !items?.length;
+    if (box.hidden) return;
+    const heading = element('h3', 'Подобранные памятки'); heading.style.fontSize = '14px'; box.append(heading);
+    for (const item of items) {
+      const details = element('details');
+      details.append(element('summary', item.title), element('p', item.text));
+      try {
+        const url = new URL(item.url);
+        if (url.protocol === 'https:') {
+          const link = element('a', item.source);
+          link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          details.append(link);
+        }
+      } catch { }
+      box.append(details);
+    }
+  }
+  async function loadHistory() {
+    const items = await api('/api/history');
+    byId('history-count').textContent = items.length;
+    const box = byId('history'); box.replaceChildren();
+    if (!items.length) {
+      const empty = element('div', 'Пока ни одной проверки', 'history-empty');
+      const hint = element('span', 'Ваши последние разборы будут появляться здесь.');
+      empty.append(hint); box.append(empty);
+    }
+    for (const item of items) {
+      const details = element('details');
+      const summary = element('summary');
+      const senderLabel = senderLabels[item.sender];
+      summary.textContent = new Date(item.date).toLocaleString('ru-RU') + ' — ' +
+        (senderLabel ? `${senderLabel}: ` : '') + item.text.slice(0, 65);
+      const sources = element('div'); renderSources(item.sources, sources);
+      details.append(summary, element('p', item.text, 'source'), element('p', item.answer), sources); box.append(details);
+    }
+  }
+  function onEdit() {
+    byId('count').textContent = `${text.value.length} / 3000`;
+    if (['Анализ завершён', 'Анализ неполный'].includes(byId('result-tag').textContent)) {
+      showEmpty('Данные изменились', 'Нажмите «Проверить сообщение», чтобы получить новый результат.', 'Ожидает проверки');
+    }
+  }
+  text.addEventListener('input', onEdit);
+  senderChoice.addEventListener('change', onEdit);
+  exampleButtons.forEach(button => button.onclick = () => {
+    text.value = examples[button.dataset.example]; onEdit(); text.focus();
+  });
+  byId('form').onsubmit = async event => {
+    event.preventDefault();
+    if (!text.value.trim()) { status.textContent = 'Введите текст сообщения.'; text.focus(); return; }
+    setBusy(true); status.textContent = '';
+    showEmpty('Ищем подозрительные признаки', 'На первом запуске ответ может занять несколько минут. Дождитесь результата.', 'Анализируем');
+    try {
+      const sender = senderChoice.querySelector('input:checked').value;
+      const item = await api('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text.value, sender }) });
+      byId('answer').textContent = item.answer;
+      renderSources(item.sources, byId('sources'));
+      byId('answer').hidden = false; byId('empty').hidden = true;
+      byId('result-tag').textContent = item.incomplete ? 'Анализ неполный' : 'Анализ завершён';
+      try { await loadHistory(); } catch { status.textContent = 'Разбор готов, но историю не удалось обновить. Обновите страницу позже.'; }
+    } catch (error) {
+      showEmpty('Не удалось завершить проверку', error.message, 'Ошибка');
+      status.textContent = 'Попробуйте ещё раз после восстановления соединения.';
+    } finally { setBusy(false); }
+  };
+  clear.onclick = async () => {
+    clear.disabled = true;
+    try { await api('/api/history', { method: 'DELETE' }); await loadHistory(); status.textContent = 'История удалена.'; }
+    catch (error) { status.textContent = error.message; }
+    finally { clear.disabled = false; }
+  };
+  async function checkConnection() {
+    const health = await api('/api/health', { signal: AbortSignal.timeout(5000) }).catch(() => null);
+    const online = Boolean(health);
+    modelReady = health?.modelReady === true;
+    byId('connection').className = 'connection ' + (online ? 'online' : 'offline');
+    byId('connection-label').textContent = modelReady ? 'Qwen готова' : online ? 'Модель ещё не готова' : 'Подключаемся к серверу…';
+    if (analyzing) return;
+    updateSubmit();
+    if (!modelReady) showEmpty(online ? 'Подготавливаем Qwen' : 'Ждём запуска приложения',
+      online ? (health.ollamaAvailable ? 'Модель загружается в фоне. Статус обновится автоматически. Подробности в журнале model-init.' : 'Ollama пока недоступна. Проверьте её состояние в Docker Desktop.') : 'Откройте start.cmd. Сайт подключится после запуска контейнеров.', 'Подготовка');
+    else if (byId('result-tag').textContent === 'Подготовка') showEmpty('Всё готово к проверке', 'Вставьте сообщение или выберите один из примеров.', 'Готово');
+  }
+  submit.disabled = true;
+  checkConnection(); setInterval(checkConnection, 5000);
+  loadHistory().catch(error => { byId('history').textContent = error.message; });
+  if (location.protocol === 'file:') {
+    const link = element('a', 'Запустите start.cmd из папки проекта');
+    link.href = 'start.cmd';
+    status.replaceChildren(link);
+    showEmpty('Запустите приложение', 'Откройте start.cmd. Он выберет свободный порт и откроет сайт.', 'Нужен запуск сервера');
+  }
+</script>
+</body>
+</html>
